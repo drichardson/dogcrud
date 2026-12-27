@@ -30,6 +30,7 @@ uv run ruff format && uv run ruff check  # format and lint
 - **`orjson` not `json`** — use `orjson` for all JSON serialization and deserialization.
 - **Structural typing** — prefer `Protocol` over inheritance for interfaces.
 - **No new top-level CLI options without discussion** — global options in `cli/main.py` affect all commands and concurrency behavior.
+- **Workflow action pins live in `.github/workflows/actions.lock`** — don't hand-edit it; see `MAINTAINERS.md` for updating it and for how the `Require lockfile` policy interacts with new workflows.
 
 ## Adding a New Resource Type
 
