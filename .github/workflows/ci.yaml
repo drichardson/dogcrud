@@ -12,7 +12,7 @@ jobs:
 
     strategy:
       matrix:
-        python-version: ["3.12", "3.13", "3.14"]
+        python-version: ["3.12", "3.13", "3.14", "3.15"]
         uv_resolution: ["highest", "lowest-direct"]
         experimental: [false]
         include:
@@ -20,7 +20,7 @@ jobs:
             uv_locked: "true"
           - uv_resolution: "lowest-direct"
             uv_locked: "false"
-          - python-version: "3.15"
+          - python-version: "3.16"
             uv_resolution: "highest"
             uv_locked: "true"
             experimental: true
