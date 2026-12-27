@@ -6,24 +6,12 @@ import logging
 from collections.abc import AsyncGenerator
 from typing import override
 
-from pydantic import BaseModel
-
 from dogcrud.core.metrics import list_metrics
 from dogcrud.core.pagination import CursorDataItemModel, NoPagination
 from dogcrud.core.resource_type import IDType
 from dogcrud.core.standard_resource_type import StandardResourceType
 
 logger = logging.getLogger(__name__)
-
-
-class MetricMetadataModel(BaseModel):
-    description: str | None
-    integration: str | None
-    per_unit: str | None
-    short_name: str
-    statsd_interval: int
-    type: str
-    unit: str
 
 
 class MetricMetadataResourceType(StandardResourceType):
