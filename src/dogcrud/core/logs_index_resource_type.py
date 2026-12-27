@@ -6,9 +6,8 @@ from pathlib import Path
 from typing import override
 
 import aiohttp.client_exceptions
-import orjson
 
-from dogcrud.core import rest
+from dogcrud.core import jsonio, rest
 from dogcrud.core.pagination import NoPagination
 from dogcrud.core.resource_type import IDType
 from dogcrud.core.standard_resource_type import StandardResourceType
@@ -21,10 +20,10 @@ def _strip_read_only_fields(data: bytes) -> bytes:
     The `is_rate_limited` and `name` fields are returned by GET but are
     not accepted by PUT.
     """
-    parsed = orjson.loads(data)
+    parsed = jsonio.loads(data)
     parsed.pop("is_rate_limited", None)
     parsed.pop("name", None)
-    return orjson.dumps(parsed)
+    return jsonio.dumps(parsed)
 
 
 class LogsIndexResourceType(StandardResourceType):
@@ -51,7 +50,7 @@ class LogsIndexResourceType(StandardResourceType):
     async def list_ids(self) -> AsyncGenerator[IDType]:
         async with self.concurrency_semaphore:
             data = await rest.get_json(f"api/{self.rest_path()}")
-        parsed = orjson.loads(data)
+        parsed = jsonio.loads(data)
         for index in parsed["indexes"]:
             yield index["name"]
 

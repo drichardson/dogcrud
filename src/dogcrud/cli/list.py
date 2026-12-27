@@ -5,8 +5,8 @@ import asyncio
 import logging
 
 import click
-import orjson
 
+from dogcrud.core import jsonio
 from dogcrud.core.context import config_context
 from dogcrud.core.logs_index_resource_type import LogsIndexResourceType
 from dogcrud.core.metric_metadata_resource_type import MetricMetadataResourceType
@@ -130,7 +130,7 @@ def output_json(resource_type: ResourceType, items: list) -> None:
         "items": items,
         "count": len(items),
     }
-    click.echo(orjson.dumps(output, option=orjson.OPT_INDENT_2).decode())
+    click.echo(jsonio.dumps_indented(output).decode())
 
 
 def output_table(resource_type: ResourceType, items: list) -> None:

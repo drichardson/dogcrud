@@ -27,7 +27,7 @@ uv run ruff format && uv run ruff check  # format and lint
 - **Python 3.12+** — use modern syntax: `type` aliases, `match` statements, `asyncio.TaskGroup`.
 - **Async-first** — all network and file I/O must be non-blocking. Use `aiohttp` for HTTP, `aiofiles` for file I/O, and `asyncio.to_thread` for CPU-bound work.
 - **Raw bytes pipeline** — keep JSON as `bytes` throughout. Don't decode to a `dict` unless the logic genuinely requires it.
-- **`orjson` not `json`** — use `orjson` for all JSON serialization and deserialization.
+- **`jsonio` for JSON** — serialize and deserialize through `dogcrud.core.jsonio` so JSON stays `bytes` and formatting stays consistent. Don't add `orjson`: it has unpatched CVEs and no maintained upstream fix.
 - **Structural typing** — prefer `Protocol` over inheritance for interfaces.
 - **No new top-level CLI options without discussion** — global options in `cli/main.py` affect all commands and concurrency behavior.
 - **Workflow action pins live in `.github/workflows/actions.lock`** — don't hand-edit it; see `MAINTAINERS.md` for updating it and for how the `Require lockfile` policy interacts with new workflows.

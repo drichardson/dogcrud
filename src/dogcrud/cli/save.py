@@ -6,9 +6,8 @@ import logging
 
 import aiohttp.client_exceptions
 import click
-import orjson
 
-from dogcrud.core import data
+from dogcrud.core import data, jsonio
 from dogcrud.core.context import config_context
 from dogcrud.core.resource_type import ResourceType
 from dogcrud.core.resource_type_registry import resource_types
@@ -103,7 +102,7 @@ async def save_resource(
         # Some workflow features aren't supported by Datadog's public API
         skip_unsupported = config_context().skip_unsupported_workflows
         if skip_unsupported and resource_type.rest_path() == "v2/workflows":
-            error_data = orjson.loads(e.error_body)
+            error_data = jsonio.loads(e.error_body)
             error_detail = error_data.get("errors", [{}])[0].get(
                 "detail", "Unknown error"
             )

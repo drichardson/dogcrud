@@ -1,6 +1,6 @@
 from collections.abc import Callable
 
-import orjson
+from dogcrud.core import jsonio
 
 type GetToPut = Callable[[bytes], bytes]
 
@@ -16,6 +16,6 @@ def data_at_key(key: str, data: bytes) -> bytes:
     """
     Use data_at_key trasnformer when GET data is a dictionary that contains the PUT data at a key.
     """
-    json = orjson.loads(data)
+    json = jsonio.loads(data)
     inner_data = json[key]
-    return orjson.dumps(inner_data)
+    return jsonio.dumps(inner_data)
