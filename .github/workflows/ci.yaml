@@ -34,7 +34,7 @@ jobs:
         python-version: ${{ matrix.python-version }}
 
     - name: Install Task
-      uses: go-task/setup-task@v1
+      uses: go-task/setup-task@v2
 
     - name: Determine Python version for coverage upload
       id: coverage_upload_python
@@ -63,7 +63,7 @@ jobs:
       uses: astral-sh/setup-uv@v7
 
     - name: Install Task
-      uses: go-task/setup-task@v1
+      uses: go-task/setup-task@v2
 
     - name: Lint
       run: task lint

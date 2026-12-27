@@ -7,7 +7,7 @@ workflows:
         - 'actions/checkout@v7'
         - 'actions/upload-artifact@v7'
         - 'astral-sh/setup-uv@v7'
-        - 'go-task/setup-task@v1'
+        - 'go-task/setup-task@v2'
         - 're-actors/alls-green@release/v1'
     '.github/workflows/dependabot-auto-merge.yml': []
     '.github/workflows/publish.yaml':
@@ -29,9 +29,9 @@ dependencies:
         commit: 'sha1-37802adc94f370d6bfd71619e3f0bf239e1f3b78'
         owner_id: 115962839
         repo_id: 846733598
-    'go-task/setup-task@v1':
-        ref: 'v1'
-        commit: 'sha1-70f2430ad412f838533de8c0515c749ffb2b8bd3'
+    'go-task/setup-task@v2':
+        ref: 'v2'
+        commit: 'sha1-a00fbb05ce67b35648be3c78cbc9fd85354c757e'
         owner_id: 26048825
         repo_id: 1054141549
     're-actors/alls-green@release/v1':
