@@ -20,6 +20,10 @@ jobs:
             uv_locked: "true"
           - uv_resolution: "lowest-direct"
             uv_locked: "false"
+          - python-version: "3.16"
+            uv_resolution: "highest"
+            uv_locked: "true"
+            experimental: true
 
     steps:
     - uses: actions/checkout@v7
