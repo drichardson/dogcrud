@@ -1,3 +1,13 @@
+# GitHub blocks `pull_request_target` in public repositories by default unless an
+# Actions event policy allows it:
+# https://blog.github.com/changelog/2026-11-02-pull_request_target-blocked-by-default-december-2/
+#
+# This workflow needs the event to approve and enable auto-merge on Dependabot PRs
+# with a write-capable token, so an event policy allows `pull_request_target` for
+# this file. That is safe because the workflow never checks out or executes code
+# from the pull request: it runs from the base branch and only invokes `gh` against
+# the PR URL. See https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target
+
 name: Dependabot auto-merge
 
 on: pull_request_target
