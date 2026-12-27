@@ -10,7 +10,10 @@
 
 name: Dependabot auto-merge
 
-on: pull_request_target
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, reopened, synchronize]
 
 permissions:
   pull-requests: write
@@ -18,17 +21,36 @@ permissions:
 
 jobs:
   auto-merge:
-    if: github.actor == 'dependabot[bot]'
+    if: >-
+      github.actor == 'dependabot[bot]' &&
+      github.event.pull_request.user.login == 'dependabot[bot]' &&
+      github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
 
     steps:
+    - name: Check update type
+      id: update
+      env:
+        PR_BODY: ${{ github.event.pull_request.body }}
+      run: |
+        update_type=$(printf '%s\n' "$PR_BODY" | grep -oE 'version-update:semver-(major|minor|patch)' | head -1 || true)
+        echo "Detected ${update_type:-unknown} update"
+        case "$update_type" in
+          version-update:semver-minor|version-update:semver-patch)
+            echo "auto_merge=true" >> "$GITHUB_OUTPUT" ;;
+          *)
+            echo "auto_merge=false" >> "$GITHUB_OUTPUT" ;;
+        esac
+
     - name: Approve pull request
+      if: steps.update.outputs.auto_merge == 'true'
       run: gh pr review --approve "$PR_URL"
       env:
         PR_URL: ${{ github.event.pull_request.html_url }}
         GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
     - name: Enable auto-merge
+      if: steps.update.outputs.auto_merge == 'true'
       run: gh pr merge --auto --squash "$PR_URL"
       env:
         PR_URL: ${{ github.event.pull_request.html_url }}

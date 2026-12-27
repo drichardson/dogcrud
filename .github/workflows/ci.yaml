@@ -74,6 +74,9 @@ jobs:
     - name: Validate Dependabot config
       run: task check-dependabot
 
+    - name: Verify action lockfile coverage
+      run: task check-actions-lock
+
     - name: Typecheck
       run: task typecheck
 

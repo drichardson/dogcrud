@@ -27,6 +27,10 @@ tasks:
     desc: Validate .github/dependabot.yml cooldown options per ecosystem
     cmd: scripts/check_dependabot_config.py
 
+  check-actions-lock:
+    desc: Verify actions.lock covers all action refs used by workflows
+    cmd: scripts/check_actions_lock.py
+
   check:
     desc: Run all checks (lint, typecheck, test)
     cmds:
