@@ -59,6 +59,31 @@ task version-bump -- minor
 git add pyproject.toml uv.lock
 ```
 
+## Updating GitHub Actions
+
+Workflow action dependencies are pinned by `.github/workflows/actions.lock`, generated
+by [`gh actions-lock`](https://github.com/github/gh-actions-lock). Never edit it by hand.
+
+```sh
+gh extension install github/gh-actions-lock  # one time
+gh actions-lock                              # pin new refs and update the lockfile
+gh actions-lock --verify                     # check without writing
+```
+
+By default `gh actions-lock` narrows a newly pinned partial ref (`@v4`) to the latest
+full semver tag (`@v4.4.0`). Pass `--no-narrow` when onboarding so workflows keep
+major-version refs while the lockfile pins the commits; already-locked refs are not
+narrowed.
+
+`Require lockfile` in Settings → Actions → Policies enforces that every workflow is
+covered. A workflow that isn't listed in the lockfile won't run, so run
+`gh actions-lock` after adding a workflow or an action reference.
+
+Dependabot keeps the lockfile current through the `github-actions` ecosystem in
+`.github/dependabot.yml`: it bumps the action refs and regenerates the matching
+lockfile entries in the same PR. It does not onboard workflows that have no lockfile
+entries yet, so run `gh actions-lock` locally in that case.
+
 ## Publishing
 
 To publish a release to [PyPI](https://pypi.org/project/dogcrud/):
