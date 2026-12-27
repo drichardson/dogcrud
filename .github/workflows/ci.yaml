@@ -71,6 +71,9 @@ jobs:
     - name: Check Python classifiers match CI matrix
       run: task check-classifiers
 
+    - name: Validate Dependabot config
+      run: task check-dependabot
+
     - name: Typecheck
       run: task typecheck
 
