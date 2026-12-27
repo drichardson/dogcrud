@@ -16,13 +16,13 @@ the references below record the current configuration.
 
 ### Workflows and supply chain
 
-- **Dependabot auto-merge uses `pull_request_target`.** `pull_request` gives
-  Dependabot PRs a read-only token, so approving and merging needs the
-  `pull_request_target` event. It is safe because the workflow never checks out or
-  executes pull-request code, has no third-party `uses:`, and only runs `gh` against
-  a GitHub-generated PR URL passed through `env`. The event is allowed by an Actions
-  event policy scoped to this workflow file and to actor `dependabot[bot]`
-  (policy 42250).
+- **Dependabot auto-merge triggers on pushes to `dependabot/**` branches.** It does
+  not use `pull_request_target`, which fires for human-authored pull requests and is
+  blocked by default in public repositories. Dependabot pushes get a write-capable
+  token (whereas its `pull_request` runs get a read-only token), so the workflow can
+  approve and enable auto-merge. It never checks out or runs the branch's code and
+  has no third-party `uses:`; it only calls `gh` against the pull request it finds
+  for the pushed branch.
 - **Dependabot auto-merge only handles minor and patch updates.** The workflow reads
   the update type from the PR body and leaves major and unknown updates for manual
   review.
