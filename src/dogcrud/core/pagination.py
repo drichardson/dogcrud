@@ -8,9 +8,9 @@ from dataclasses import dataclass
 from typing import Any, Protocol, assert_never, override
 from urllib.parse import urlencode
 
-import orjson
 from pydantic import BaseModel, ConfigDict
 
+from dogcrud.core import jsonio
 from dogcrud.core.resource_type import IDType
 from dogcrud.core.rest import get_json
 
@@ -32,7 +32,7 @@ class PaginationStrategy(Protocol):
 
 async def _get_page(url: str, items_key: str | None) -> Page:
     json = await get_json(url)
-    parsed_json = orjson.loads(json)
+    parsed_json = jsonio.loads(json)
 
     match (parsed_json, items_key):
         case list(), None:

@@ -9,9 +9,8 @@ from typing import override
 from urllib.parse import quote
 
 import aiofiles
-import orjson
 
-from dogcrud.core import context, rest
+from dogcrud.core import context, jsonio, rest
 from dogcrud.core.resource_type import IDType, ResourceType
 
 logger = logging.getLogger(__name__)
@@ -72,7 +71,7 @@ class SlackChannelResourceType(ResourceType):
         # and channels: {"channels": [{"account": "...", "channel_name": "..."}, ...]}
         async with self.concurrency_semaphore:
             integration_json = await rest.get_json("api/v1/integration/slack")
-        integration: dict = orjson.loads(integration_json)
+        integration: dict = jsonio.loads(integration_json)
         for channel in integration.get("channels", []):
             yield f"{channel['account']}/{channel['channel_name']}"
 

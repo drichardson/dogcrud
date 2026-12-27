@@ -8,9 +8,8 @@ from pathlib import Path
 from typing import override
 
 import aiofiles
-import orjson
 
-from dogcrud.core import context, rest
+from dogcrud.core import context, jsonio, rest
 from dogcrud.core.pagination import LimitOffsetPagination
 from dogcrud.core.resource_type import IDType, ResourceType
 
@@ -91,8 +90,8 @@ class IncidentResourceType(ResourceType):
         The PATCH payload expects {"data": {...}}.
         Extract just the "data" key and re-wrap it.
         """
-        parsed = orjson.loads(data)
-        return orjson.dumps({"data": parsed["data"]})
+        parsed = jsonio.loads(data)
+        return jsonio.dumps({"data": parsed["data"]})
 
     @override
     async def list_ids(self) -> AsyncGenerator[IDType]:
@@ -101,7 +100,7 @@ class IncidentResourceType(ResourceType):
         ):
             for id_, item in zip(page.ids, page.items):
                 # Wrap the item in {"data": ...} to match the individual GET shape
-                self._cache[id_] = orjson.dumps({"data": item})
+                self._cache[id_] = jsonio.dumps({"data": item})
                 yield id_
 
     @override

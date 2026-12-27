@@ -5,8 +5,8 @@ import asyncio
 import os
 
 import aiofiles
-import orjson
 
+from dogcrud.core import jsonio
 from dogcrud.core.resource_type import ResourceType
 from dogcrud.core.resource_type_registry import resource_types
 
@@ -15,11 +15,7 @@ def format_json(json: bytes) -> bytes:
     """
     Pretty print JSON with sorted keys so that JSON files are easier to diff.
     """
-    parsed_json = orjson.loads(json)
-    return orjson.dumps(
-        parsed_json,
-        option=orjson.OPT_INDENT_2 | orjson.OPT_SORT_KEYS | orjson.OPT_APPEND_NEWLINE,
-    )
+    return jsonio.dumps_indented(jsonio.loads(json), sort_keys=True) + b"\n"
 
 
 async def write_formatted_json(json: bytes, filename: str) -> None:

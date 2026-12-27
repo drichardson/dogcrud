@@ -50,10 +50,10 @@ Two context variables bridge Click's synchronous world to the async core:
 
 JSON is kept as raw `bytes` throughout the pipeline to avoid unnecessary parsing:
 
-1. **Save**: `rest.get_json()` returns `bytes` → `orjson` parses and re-serializes with sorted keys and 2-space indent → written to disk with `aiofiles`
+1. **Save**: `rest.get_json()` returns `bytes` → `jsonio` parses and re-serializes with sorted keys and 2-space indent → written to disk with `aiofiles`
 2. **Restore**: `aiofiles` reads the file as `bytes` → `transform_get_to_put()` reshapes if needed → `rest.put_json()` sends the bytes directly
 
-The sorted-key formatting (`OPT_SORT_KEYS`) makes diffs predictable regardless of how Datadog orders fields in its API responses.
+The sorted-key formatting (`sort_keys=True`) makes diffs predictable regardless of how Datadog orders fields in its API responses.
 
 ---
 

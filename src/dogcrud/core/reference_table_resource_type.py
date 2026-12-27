@@ -5,8 +5,7 @@ import logging
 import pathlib
 from typing import override
 
-import orjson
-
+from dogcrud.core import jsonio
 from dogcrud.core.pagination import LimitOffsetPagination
 from dogcrud.core.resource_type import IDType
 from dogcrud.core.standard_resource_type import StandardResourceType
@@ -39,6 +38,6 @@ class ReferenceTableResourceType(StandardResourceType):
     @override
     def webpage_url(self, resource_id: IDType) -> str:
         saved_file = pathlib.Path(f"saved/{self.rest_base_path}/{resource_id}.json")
-        data = orjson.loads(saved_file.read_bytes())
+        data = jsonio.loads(saved_file.read_bytes())
         table_name = data["data"]["attributes"]["table_name"]
         return f"https://app.datadoghq.com/{self.webpage_base_path}/{table_name}"
